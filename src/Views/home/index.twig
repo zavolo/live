@@ -1,0 +1,20 @@
+{% extends "layout/base.twig" %}
+{% block title %}{{ app_name }}{% endblock %}
+{% block content %}
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="jumbotron">
+                <h1 class="display-4">Добро пожаловать на наш сервис!</h1>
+                <p class="lead">Наш сервис позволяет просматривать и создавать потоковое видео.</p>
+                <hr class="my-4">
+                <p>Присоединяйтесь к нам сегодня или просматривайте доступные трансляции.</p>
+                <div class="mt-4">
+                    <a href="/login" class="btn btn-primary btn-lg mr-3">Войти</a>
+                    <a href="/dashboard/streams" class="btn btn-success btn-lg">Смотреть трансляции</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

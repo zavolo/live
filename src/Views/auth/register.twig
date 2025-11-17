@@ -1,0 +1,43 @@
+{% extends "layout/base.twig" %}
+{% block title %}Регистрация | {{ app_name }}{% endblock %}
+{% block content %}
+<div class="max-w-md mx-auto bg-green-800 rounded-lg shadow-md overflow-hidden mt-10 p-4 sm:p-6">
+    <div class="px-2 sm:px-4 py-6">
+        <h2 class="text-2xl font-bold text-center text-green-100 mb-6 sm:mb-8">Регистрация по приглашению</h2>
+        {% if error %}
+        <div class="bg-red-100 border-l-4 border-red-500 text-red-700 p-4 mb-6" role="alert">
+            <p>{{ error }}</p>
+        </div>
+        {% endif %}
+        <form action="/register" method="post" class="space-y-5">
+            <input type="hidden" name="invite_code" value="{{ inviteCode }}">
+
+            <div>
+                <label for="username" class="block text-green-100 text-sm font-semibold mb-1">Логин</label>
+                <input type="text" name="username" id="username" value="{{ username|default('') }}" class="w-full bg-green-900 text-white border border-green-700 rounded py-2 px-3 focus:outline-none focus:ring focus:ring-green-500" required autofocus>
+            </div>
+
+            <div>
+                <label for="email" class="block text-green-100 text-sm font-semibold mb-1">Электрическая почта</label>
+                <input type="email" name="email" id="email" value="{{ email|default('') }}" class="w-full bg-green-900 text-white border border-green-700 rounded py-2 px-3 focus:outline-none focus:ring focus:ring-green-500" required>
+            </div>
+
+            <div>
+                <label for="password" class="block text-green-100 text-sm font-semibold mb-1">Пароль</label>
+                <input type="password" name="password" id="password" class="w-full bg-green-900 text-white border border-green-700 rounded py-2 px-3 focus:outline-none focus:ring focus:ring-green-500" required>
+            </div>
+
+            <div>
+                <label for="confirm_password" class="block text-green-100 text-sm font-semibold mb-1">Подтверждение пароля</label>
+                <input type="password" name="confirm_password" id="confirm_password" class="w-full bg-green-900 text-white border border-green-700 rounded py-2 px-3 focus:outline-none focus:ring focus:ring-green-500" required>
+            </div>
+
+            <div>
+                <button type="submit" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:ring focus:ring-green-400">
+                    Зарегистрироваться
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,199 @@
+{% extends "layout/base.twig" %}
+{% block title %}{{ stream.title }} | {{ app_name }}{% endblock %}
+{% block head %}
+<link href="https://vjs.zencdn.net/8.10.0/video-js.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/video.js@8.10.0/dist/video.min.js"></script>
+<style>
+    .stream-container {
+        width: 100%;
+        position: relative;
+        padding-top: 56.25%;
+        background-color: #111;
+        border-radius: 0.5rem 0.5rem 0 0;
+        overflow: hidden;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    }
+    .stream-container video {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+    }
+    .video-js {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100% !important;
+        height: 100% !important;
+    }
+    .stream-error {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        background-color: rgba(0, 0, 0, 0.85);
+        color: white;
+        text-align: center;
+        padding: 2rem;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        pointer-events: none;
+        z-index: 10;
+    }
+    .stream-error.active {
+        opacity: 1;
+        pointer-events: auto;
+    }
+    .stream-error-icon {
+        font-size: 3.5rem;
+        margin-bottom: 1.5rem;
+        color: #ff6b6b;
+    }
+    .stream-info {
+        background: linear-gradient(to bottom, #1e3c25, #172e1c);
+        color: #e0e7e3;
+        border-radius: 0 0 0.5rem 0.5rem;
+        margin-bottom: 1.5rem;
+        padding: 1.25rem 1.5rem;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .stream-title {
+        color: #e0f0e5;
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 0.75rem;
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+        letter-spacing: 0.01em;
+    }
+    .stream-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem 1.75rem;
+        margin-bottom: 1.25rem;
+        color: #a3c2ad;
+        font-size: 0.9rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        padding-bottom: 0.75rem;
+    }
+    .stream-meta span {
+        display: flex;
+        align-items: center;
+    }
+    .stream-meta span:before {
+        content: '•';
+        margin-right: 0.5rem;
+        color: #4c8d5c;
+    }
+    .stream-meta span:first-child:before {
+        display: none;
+    }
+    .stream-description {
+        color: #d0e0d5;
+        line-height: 1.6;
+        font-size: 1rem;
+    }
+    #retryButton {
+        background-color: #4c8d5c;
+        color: white;
+        border: none;
+        padding: 0.5rem 1.25rem;
+        border-radius: 4px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        margin-top: 1.5rem;
+        font-size: 1rem;
+    }
+    #retryButton:hover {
+        background-color: #3a6b46;
+        transform: translateY(-2px);
+    }
+    @media (max-width: 640px) {
+        .stream-title {
+            font-size: 1.25rem;
+        }
+        .stream-container {
+            padding-top: 75%;
+        }
+        .stream-info {
+            padding: 1rem;
+        }
+    }
+</style>
+{% endblock %}
+{% block content %}
+<div class="max-w-5xl mx-auto">
+    <div class="bg-green-800 shadow rounded-lg overflow-hidden mb-6">
+        <div class="stream-container">
+           <video
+                id="video"
+                class="video-js vjs-default-skin"
+                controls
+                preload="auto"
+                playsinline
+                data-setup='{}'>
+                <source src="{{ hlsUrl }}" type="application/x-mpegURL" />
+            </video>
+            <div id="streamError" class="stream-error">
+                <div class="stream-error-icon">⚠️</div>
+                <h3 class="text-xl font-bold mb-3">Ошибка воспроизведения</h3>
+                <p id="errorMessage" class="mb-2">Не удалось загрузить трансляцию</p>
+                <button id="retryButton">Попробовать снова</button>
+            </div>
+        </div>
+        <div class="stream-info">
+            <h1 class="stream-title">{{ stream.title }}</h1>
+            <div class="stream-meta">
+                <span>{{ user.username }}</span>
+                <span>{{ stream.started_at|date("d.m.Y H:i") }}</span>
+            </div>
+            <div class="stream-description">
+                <p>{{ stream.description }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const player = videojs('video');
+        const errorContainer = document.getElementById('streamError');
+        const errorMessage = document.getElementById('errorMessage');
+        const retryButton = document.getElementById('retryButton');
+
+        function showError(message) {
+            errorMessage.textContent = message || 'Произошла ошибка при воспроизведении трансляции';
+            errorContainer.classList.add('active');
+        }
+
+        function hideError() {
+            errorContainer.classList.remove('active');
+        }
+
+        player.ready(function () {
+            hideError();
+
+            player.on('error', function () {
+                const err = player.error();
+                console.error('Video.js ошибка:', err);
+                showError('Ошибка воспроизведения. Попробуйте позже или проверьте соединение.');
+            });
+        });
+
+        retryButton.addEventListener('click', function () {
+            hideError();
+            player.src({ src: '{{ hlsUrl }}', type: 'application/x-mpegURL' });
+            player.load();
+            player.play();
+        });
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,90 @@
+{% extends "layout/base.twig" %}
+{% block title %}Панель управления | {{ app_name }}{% endblock %}
+{% block content %}
+<div class="max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8">
+    <h1 class="text-3xl font-bold text-green-100 mb-6">Панель управления</h1>
+
+    <div class="bg-green-800 text-green-100 shadow-md rounded-2xl mb-6 p-4 sm:p-6">
+        <h2 class="text-xl font-semibold mb-4">Настройки трансляции</h2>
+
+        <div class="mb-6">
+            <h3 class="font-medium mb-2">RTMP URL:</h3>
+            <div class="flex flex-col sm:flex-row gap-2">
+                <input type="text" value="{{ rtmpUrl }}"
+                    class="bg-green-900 text-white border border-green-600 rounded-lg w-full py-2 px-3 focus:outline-none focus:ring-2 focus:ring-green-400"
+                    readonly>
+                <button onclick="copyToClipboard(this.previousElementSibling)"
+                    class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded-lg w-full sm:w-auto">
+                    Копировать
+                </button>
+            </div>
+        </div>
+
+        <div class="mb-6">
+            <h3 class="font-medium mb-2">Ключ трансляции:</h3>
+            <div class="flex flex-col sm:flex-row gap-2">
+                <input type="password" value="{{ streamKey.key }}" id="streamKeyInput"
+                    class="bg-green-900 text-white border border-green-600 rounded-lg w-full py-2 px-3 focus:outline-none focus:ring-2 focus:ring-green-400"
+                    readonly>
+                <div class="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
+                    <button onclick="togglePassword('streamKeyInput')"
+                        class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded-lg w-full sm:w-auto">
+                        Показать
+                    </button>
+                    <button onclick="copyToClipboard(document.getElementById('streamKeyInput'))"
+                        class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded-lg w-full sm:w-auto">
+                        Копировать
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <form action="/dashboard/regenerate-key" method="post" class="mt-4">
+            <button type="submit"
+                class="bg-yellow-500 hover:bg-yellow-600 text-white font-bold py-2 px-4 rounded-lg transition"
+                onclick="return confirm('Вы уверены? Это действие прервет текущую трансляцию, если она активна.')">
+                Сгенерировать новый ключ
+            </button>
+        </form>
+    </div>
+
+    <div class="bg-green-800 text-green-100 shadow-md rounded-2xl p-4 sm:p-6">
+        <h2 class="text-xl font-semibold mb-4">Быстрые действия</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <a href="/dashboard/stream/create"
+               class="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-4 rounded-xl text-center transition">
+                Создать новую трансляцию
+            </a>
+            <a href="/dashboard/streams"
+               class="bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-4 rounded-xl text-center transition">
+                Мои трансляции
+            </a>
+            <a href="/dashboard/invites"
+               class="bg-green-700 hover:bg-green-800 text-white font-bold py-3 px-4 rounded-xl text-center transition">
+                Управление приглашениями
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    function togglePassword(inputId) {
+        const input = document.getElementById(inputId);
+        if (input.type === "password") {
+            input.type = "text";
+            event.target.textContent = "Скрыть";
+        } else {
+            input.type = "password";
+            event.target.textContent = "Показать";
+        }
+    }
+
+    function copyToClipboard(inputElement) {
+        inputElement.select();
+        document.execCommand('copy');
+        alert('Скопировано в буфер обмена!');
+    }
+</script>
+{% endblock %}

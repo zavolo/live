@@ -1,0 +1,19 @@
+{
+    "name": "zavolo/live",
+    "description": "ZavLive",
+    "type": "project",
+    "require": {
+        "php": ">=8.1",
+        "gabordemooij/redbean": "^5.7",
+        "vlucas/phpdotenv": "^5.5",
+        "bramus/router": "^1.6",
+        "firebase/php-jwt": "^6.4",
+        "ramsey/uuid": "^4.7",
+        "twig/twig": "^3.6"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    }
+}
