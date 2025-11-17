@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Установка - {{ app_name }}</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/noty/3.1.4/noty.min.css">
+    <style>
+        .setup-card {
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
+        }
+        .input-group {
+            position: relative;
+        }
+        .input-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #86efac;
+        }
+        .input-with-icon {
+            padding-left: 40px;
+        }
+        .progress-step {
+            transition: all 0.3s ease;
+        }
+        .step-icon {
+            min-width: 24px;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-green-900 via-green-800 to-green-900 min-h-screen flex items-center justify-center p-4">
+    <div class="max-w-3xl w-full">
+        <div class="bg-green-800 rounded-2xl setup-card overflow-hidden">
+            <div class="px-8 py-10 bg-gradient-to-r from-green-700 to-green-600">
+                <div class="text-center">
+                    <i class="fas fa-download text-5xl text-white mb-4"></i>
+                    <h1 class="text-4xl font-bold text-white">Установка {{ app_name }}</h1>
+                    <p class="text-green-100 mt-3 text-lg">Заполните форму для начала установки системы</p>
+                </div>
+            </div>
+            <form id="setupForm" class="px-8 py-8">
+                <div class="mb-8">
+                    <div class="flex items-center mb-6">
+                        <i class="fas fa-database text-2xl text-green-400 mr-3"></i>
+                        <h2 class="text-2xl font-semibold text-green-100">Настройки базы данных</h2>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div class="input-group">
+                            <label for="db_host" class="block text-green-200 text-sm font-semibold mb-2">
+                                <i class="fas fa-server mr-1"></i> Хост базы данных
+                            </label>
+                            <div class="relative">
+                                <i class="fas fa-server input-icon"></i>
+                                <input type="text" name="db_host" id="db_host" value="{{ db_host }}" 
+                                    class="w-full px-3 py-3 input-with-icon bg-green-900 border border-green-600 text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition" required>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label for="db_name" class="block text-green-200 text-sm font-semibold mb-2">
+                                <i class="fas fa-database mr-1"></i> Имя базы данных
+                            </label>
+                            <div class="relative">
+                                <i class="fas fa-database input-icon"></i>
+                                <input type="text" name="db_name" id="db_name" value="{{ db_name }}" 
+                                    class="w-full px-3 py-3 input-with-icon bg-green-900 border border-green-600 text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition" required>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label for="db_user" class="block text-green-200 text-sm font-semibold mb-2">
+                                <i class="fas fa-user mr-1"></i> Пользователь БД
+                            </label>
+                            <div class="relative">
+                                <i class="fas fa-user input-icon"></i>
+                                <input type="text" name="db_user" id="db_user" value="{{ db_user }}" 
+                                    class="w-full px-3 py-3 input-with-icon bg-green-900 border border-green-600 text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition" required>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label for="db_pass" class="block text-green-200 text-sm font-semibold mb-2">
+                                <i class="fas fa-key mr-1"></i> Пароль БД
+                            </label>
+                            <div class="relative">
+                                <i class="fas fa-key input-icon"></i>
+                                <input type="password" name="db_pass" id="db_pass" value="{{ db_pass }}" 
+                                    class="w-full px-3 py-3 input-with-icon bg-green-900 border border-green-600 text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mb-8">
+                    <div class="flex items-center mb-6">
+                        <i class="fas fa-user-shield text-2xl text-green-400 mr-3"></i>
+                        <h2 class="text-2xl font-semibold text-green-100">Администратор системы</h2>
+                    </div>
+                    <div class="grid grid-cols-1 gap-5">
+                        <div class="input-group">
+                            <label for="admin_username" class="block text-green-200 text-sm font-semibold mb-2">
+                                <i class="fas fa-user-circle mr-1"></i> Имя пользователя
+                            </label>
+                            <div class="relative">
+                                <i class="fas fa-user-circle input-icon"></i>
+                                <input type="text" name="admin_username" id="admin_username" 
+                                    class="w-full px-3 py-3 input-with-icon bg-green-900 border border-green-600 text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition" required>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label for="admin_email" class="block text-green-200 text-sm font-semibold mb-2">
+                                <i class="fas fa-envelope mr-1"></i> Электрическая почта
+                            </label>
+                            <div class="relative">
+                                <i class="fas fa-envelope input-icon"></i>
+                                <input type="email" name="admin_email" id="admin_email" 
+                                    class="w-full px-3 py-3 input-with-icon bg-green-900 border border-green-600 text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition" required>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label for="admin_password" class="block text-green-200 text-sm font-semibold mb-2">
+                                <i class="fas fa-lock mr-1"></i> Пароль
+                            </label>
+                            <div class="relative">
+                                <i class="fas fa-lock input-icon"></i>
+                                <input type="password" name="admin_password" id="admin_password" 
+                                    class="w-full px-3 py-3 input-with-icon bg-green-900 border border-green-600 text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition" required>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label for="admin_password_confirm" class="block text-green-200 text-sm font-semibold mb-2">
+                                <i class="fas fa-lock mr-1"></i> Подтверждение пароля
+                            </label>
+                            <div class="relative">
+                                <i class="fas fa-lock input-icon"></i>
+                                <input type="password" name="admin_password_confirm" id="admin_password_confirm" 
+                                    class="w-full px-3 py-3 input-with-icon bg-green-900 border border-green-600 text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition" required>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between">
+                    <button type="submit" id="submitBtn" 
+                        class="w-full bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 text-white font-bold py-4 px-8 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500 transition duration-300 transform hover:scale-105 shadow-lg">
+                        <span id="btnText">
+                            <i class="fas fa-rocket mr-2"></i> Начать установку
+                        </span>
+                        <span id="btnLoader" class="hidden">
+                            <i class="fas fa-spinner fa-spin mr-2"></i> Установка...
+                        </span>
+                    </button>
+                </div>
+            </form>
+            <div id="progressContainer" class="hidden px-8 pb-8">
+                <div class="bg-green-700 rounded-xl p-6 shadow-inner">
+                    <h3 class="text-xl font-bold text-green-100 mb-4 flex items-center">
+                        <i class="fas fa-tasks mr-2"></i> Процесс установки
+                    </h3>
+                    <div class="space-y-3">
+                        <div id="step1" class="flex items-center text-green-300 progress-step p-3 bg-green-800 rounded-lg">
+                            <span class="step-icon mr-3"><i class="fas fa-hourglass-half"></i></span>
+                            <span>Проверка подключения к базе данных...</span>
+                        </div>
+                        <div id="step2" class="flex items-center text-green-300 progress-step p-3 bg-green-800 rounded-lg">
+                            <span class="step-icon mr-3"><i class="fas fa-hourglass-half"></i></span>
+                            <span>Создание таблиц...</span>
+                        </div>
+                        <div id="step3" class="flex items-center text-green-300 progress-step p-3 bg-green-800 rounded-lg">
+                            <span class="step-icon mr-3"><i class="fas fa-hourglass-half"></i></span>
+                            <span>Создание администратора...</span>
+                        </div>
+                        <div id="step4" class="flex items-center text-green-300 progress-step p-3 bg-green-800 rounded-lg">
+                            <span class="step-icon mr-3"><i class="fas fa-hourglass-half"></i></span>
+                            <span>Завершение установки...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="text-center mt-6 text-green-200">
+            <i class="fas fa-info-circle mr-1"></i> 
+            <span class="text-sm">Убедитесь, что все данные введены корректно перед установкой</span>
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/noty/3.1.4/noty.min.js"></script>
+    <script>
+        document.getElementById('setupForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const password = document.getElementById('admin_password').value;
+            const passwordConfirm = document.getElementById('admin_password_confirm').value;
+            if (password !== passwordConfirm) {
+                showNotification('Пароли не совпадают', 'error');
+                return;
+            }
+            if (password.length < 6) {
+                showNotification('Пароль должен содержать минимум 6 символов', 'warning');
+                return;
+            }
+            const formData = new FormData(this);
+            const submitBtn = document.getElementById('submitBtn');
+            const btnText = document.getElementById('btnText');
+            const btnLoader = document.getElementById('btnLoader');
+            submitBtn.disabled = true;
+            btnText.classList.add('hidden');
+            btnLoader.classList.remove('hidden');
+            document.getElementById('progressContainer').classList.remove('hidden');
+            animateSteps();
+            fetch('/setup/install', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    completeSteps();
+                    showNotification(data.message, 'success');
+                    setTimeout(() => {
+                        window.location.href = data.redirect;
+                    }, 2000);
+                } else {
+                    showNotification(data.message, 'error');
+                    submitBtn.disabled = false;
+                    btnText.classList.remove('hidden');
+                    btnLoader.classList.add('hidden');
+                    resetSteps();
+                }
+            })
+            .catch(error => {
+                showNotification('Произошла ошибка при установке: ' + error.message, 'error');
+                submitBtn.disabled = false;
+                btnText.classList.remove('hidden');
+                btnLoader.classList.add('hidden');
+                resetSteps();
+            });
+        });
+
+        function showNotification(message, type) {
+            new Noty({
+                text: message,
+                type: type,
+                layout: 'topRight',
+                theme: 'mint',
+                timeout: 4000,
+                progressBar: true,
+                closeWith: ['click', 'button'],
+                animation: {
+                    open: 'animated fadeInRight',
+                    close: 'animated fadeOutRight'
+                }
+            }).show();
+        }
+
+        function animateSteps() {
+            const steps = ['step1', 'step2', 'step3', 'step4'];
+            let currentStep = 0;
+            const interval = setInterval(() => {
+                if (currentStep < steps.length) {
+                    const step = document.getElementById(steps[currentStep]);
+                    const icon = step.querySelector('.step-icon');
+                    icon.innerHTML = '<i class="fas fa-spinner fa-spin text-yellow-400"></i>';
+                    step.classList.add('bg-green-750');
+                    currentStep++;
+                } else {
+                    clearInterval(interval);
+                }
+            }, 800);
+        }
+
+        function completeSteps() {
+            const steps = ['step1', 'step2', 'step3', 'step4'];
+            steps.forEach((stepId, index) => {
+                setTimeout(() => {
+                    const step = document.getElementById(stepId);
+                    const icon = step.querySelector('.step-icon');
+                    icon.innerHTML = '<i class="fas fa-check-circle text-green-400"></i>';
+                    step.classList.remove('text-green-300', 'bg-green-800');
+                    step.classList.add('text-green-100', 'bg-green-600');
+                }, index * 300);
+            });
+        }
+
+        function resetSteps() {
+            document.getElementById('progressContainer').classList.add('hidden');
+            const steps = ['step1', 'step2', 'step3', 'step4'];
+            steps.forEach(stepId => {
+                const step = document.getElementById(stepId);
+                const icon = step.querySelector('.step-icon');
+                icon.innerHTML = '<i class="fas fa-hourglass-half"></i>';
+                step.classList.remove('text-green-100', 'bg-green-600');
+                step.classList.add('text-green-300', 'bg-green-800');
+            });
+        }
+    </script>
+</body>
+</html>

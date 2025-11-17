@@ -12,6 +12,14 @@ $router->get('/', function() {
     Header("Location: /login");
     exit;
 });
+$router->get('/setup', function() {
+    $controller = new \App\Controllers\SetupController();
+    echo $controller->index();
+});
+$router->post('/setup/install', function() {
+    $controller = new \App\Controllers\SetupController();
+    echo $controller->install();
+});
 $router->get('/login', function() {
     $controller = new AuthController();
     echo $controller->login();
