@@ -48,8 +48,18 @@ class SetupController
         try {
             $this->updateEnvFile($dbHost, $dbName, $dbUser, $dbPass);
             $dsn = "mysql:host={$dbHost}";
-            R::setup($dsn, $dbUser, $dbPass);
-            R::exec("CREATE DATABASE IF NOT EXISTS `{$dbName}` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
+            try {
+                R::setup($dsn, $dbUser, $dbPass);
+            } catch (\Exception $e) {
+                echo json_encode(['success' => false, 'message' => 'Не удалось подключиться к MySQL. Проверьте данные для подключения: ' . $e->getMessage()]);
+                exit;
+            }
+            try {
+                R::exec("CREATE DATABASE IF NOT EXISTS `{$dbName}` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
+            } catch (\Exception $e) {
+                echo json_encode(['success' => false, 'message' => 'Не удалось создать базу данных. Проверьте права пользователя: ' . $e->getMessage()]);
+                exit;
+            }
             R::close();
             $dsn = "mysql:host={$dbHost};dbname={$dbName}";
             R::setup($dsn, $dbUser, $dbPass);
@@ -142,7 +152,7 @@ class SetupController
         } catch (\Exception $e) {
             echo json_encode([
                 'success' => false,
-                'message' => 'Ошибка: ' . $e->getMessage()
+                'message' => 'Ошибка установки: ' . $e->getMessage()
             ]);
         }
     }

@@ -12,7 +12,15 @@ if (!$isInstalled && !preg_match('#^/setup#', $_SERVER['REQUEST_URI'])) {
     exit;
 }
 if ($isInstalled) {
-    Database::initialize();
+    try {
+        Database::initialize();
+    } catch (\Exception $e) {
+        if ($_ENV['APP_DEBUG'] === 'true') {
+            die('Ошибка подключения к базе данных: ' . $e->getMessage() . '<br><br>Проверьте настройки в файле .env или удалите файл .installed для повторной установки.');
+        } else {
+            die('Ошибка подключения к базе данных. Пожалуйста, обратитесь к администратору.');
+        }
+    }
 }
 $router = new Router();
 AppError::registerHandlers();
