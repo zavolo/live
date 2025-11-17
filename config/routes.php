@@ -6,6 +6,15 @@ use App\Controllers\StreamController;
 use App\Controllers\AuthApiController;
 use App\Middleware\AuthMiddleware;
 
+$router->get('/setup/reset', function() {
+    $installedFile = __DIR__ . '/../.installed';
+    if (file_exists($installedFile)) {
+        unlink($installedFile);
+    }
+    header('Location: /setup');
+    exit;
+});
+
 $router->get('/setup', function() {
     $controller = new \App\Controllers\SetupController();
     echo $controller->index();
